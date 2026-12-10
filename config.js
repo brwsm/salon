@@ -1,5 +1,5 @@
 export default {
-  status: 'preview',
+  status: 'live',
   brand: { organizer: '', mark: '' },
   contactEmail: 'info@browsomepro.com',
   controller: 'Browsome',
