@@ -1,4 +1,4 @@
-import { QUESTIONS, QUESTION, MONEY, EXAMPLE_PRICE, FEE_STEPS, SYSTEM_NAMES, currencyOf, TEXT_MAX, OTHER_MAX } from './questions.js';
+import { QUESTIONS, QUESTION, MONEY, EXAMPLE_PRICE, FEE_STEPS, FEE_ARMS, SYSTEM_NAMES, currencyOf, TEXT_MAX, OTHER_MAX } from './questions.js';
 
 function rng(seed) {
   let h = 2166136261;
@@ -25,7 +25,7 @@ export function optionsOf(q, answers, seed = '') {
 }
 
 export const isShown = (q, answers) => !q.show || !!q.show(answers);
-export const visible = (answers) => QUESTIONS.filter((q) => isShown(q, answers));
+export const visible = (answers) => QUESTIONS.filter((q) => q.type !== 'assign' && isShown(q, answers));
 
 export function isAnswered(q, answers) {
   const v = answers[q.id];
@@ -154,7 +154,12 @@ export function titleFor(T, q, answers, country) {
   const v = q.variant?.(answers);
   const qt = T.q[q.id];
   if (!qt) return null;
-  return fill((v && qt[`t_${v}`]) || qt.t, { price: examplePrice(country, localeOf(T)) });
+  const cur = currencyOf(country);
+  const pct = FEE_STEPS[answers?.J8];
+  const fee = pct ? money(Math.round(EXAMPLE_PRICE[cur] * pct * 100) / 100, cur, localeOf(T)) : '';
+  return fill((v && qt[`t_${v}`]) || qt.t, { price: examplePrice(country, localeOf(T)), fee });
 }
+
+export const assignFee = (seed) => FEE_ARMS[Math.floor(rng(`${seed}:J8`)() * FEE_ARMS.length)];
 
 export { QUESTION, QUESTIONS };

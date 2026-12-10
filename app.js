@@ -1,6 +1,6 @@
 import base from './config.js';
 import { SURVEY_VERSION, QUESTION, DEFAULT_COUNTRY, TEXT_MAX, OTHER_MAX, currencyOf } from './questions.js';
-import { optionsOf, visible, isAnswered, problem, toggle, clean, nextId, prevId, firstOpen, progress, fill, translator, labelFor, titleFor } from './logic.js';
+import { optionsOf, visible, isAnswered, problem, toggle, clean, nextId, prevId, firstOpen, progress, fill, translator, labelFor, titleFor, assignFee } from './logic.js';
 const STORE = 'survey.v2';
 const local = await import('./config.local.js').then((m) => m.default, () => ({}));
 const config = { ...base, ...local, brand: { ...base.brand, ...(local.brand || {}) }, api: { ...base.api, ...(local.api || {}) } };
@@ -153,6 +153,7 @@ function start(restart) {
 function renderQuestion(q) {
   setBar(progress(q.id, state.answers));
   const a = state.answers;
+  if (q.id === 'J7' && !a.J8) { a.J8 = assignFee(state.session); save(); }
   const h1 = el('h1', { id: 'q-title', tabindex: '-1', text: title(q) });
   const qt = TEXTS[state.lang].q[q.id] || TEXTS.en.q[q.id];
   const hint = qt.h || (q.type === 'multi' ? (q.max ? t('ui.pick_up_to', { n: q.max }) : t('ui.pick_all')) : '');

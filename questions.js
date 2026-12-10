@@ -1,4 +1,4 @@
-export const SURVEY_VERSION = '2026-12-b';
+export const SURVEY_VERSION = '2026-12-c';
 
 export const LANGS = ['sl', 'hr', 'fr', 'ro', 'it', 'es', 'en'];
 export const COUNTRIES = ['SI', 'HR', 'FR', 'RO', 'IT', 'ES', 'AT', 'DE', 'BE', 'CH', 'GB', 'AE', 'RS', 'BA', 'other'];
@@ -12,6 +12,7 @@ export const MONEY = {
 };
 export const EXAMPLE_PRICE = { EUR: 40, RON: 200, GBP: 35, AED: 150, CHF: 60 };
 export const FEE_STEPS = { f5: 0.05, f10: 0.1, f15: 0.15, f20: 0.2, f30: 0.25 };
+export const FEE_ARMS = ['f5', 'f10', 'f15', 'f20'];
 
 export const SYSTEMS = {
   SI: ['pricepilot', 'fresha', 'booksy', 'timetailor', 'simplybook', 'anolla', 'sumup', 'salonized', 'square'],
@@ -49,6 +50,7 @@ export const QUESTIONS = [
   { id: 'A3', module: 'A', type: 'single', show: team, options: ['n2', 'n4', 'n7', 'n11'] },
   { id: 'A4', module: 'A', type: 'single', variant: (a) => (team(a) ? 'team' : null), options: ['w0', 'w10', 'w21', 'w41', 'w71', 'w121', 'ns'] },
   { id: 'A5', module: 'A', type: 'single', options: COUNTRIES, other: 'other', layout: 'compact' },
+  { id: 'F4', module: 'F', type: 'text', optional: true },
 
   { id: 'B1', module: 'B', type: 'multi', options: ['instagram', 'whatsapp', 'messenger', 'sms', 'phone', 'in_person', 'online_booking', 'marketplace', 'email_web', 'other'], other: 'other' },
   { id: 'B3', module: 'B', type: 'single', options: ['t0', 't15', 't30', 't60', 't120', 'someone_else', 'ns'] },
@@ -85,7 +87,6 @@ export const QUESTIONS = [
     options: ['nothing', 'reminders', 'deposit_new', 'deposit_all', 'fee', 'policy', 'stop_client', 'other'] },
   { id: 'E10', module: 'E', type: 'single', options: ['no', 'informal', 'written', 'in_system'] },
 
-  { id: 'F4', module: 'F', type: 'text', optional: true },
   { id: 'F1', module: 'F', type: 'multi', max: 3, shuffle: true, last: ['none', 'other'], exclusive: ['none'], other: 'other',
     options: (a) => ['messages', 'rescheduling', 'noshows', 'empty_slots', 'new_clients', 'retention', 'payments', 'reminding', 'content',
       ...(team(a) ? ['staff'] : []), 'paperwork', 'software', 'none', 'other'] },
@@ -115,7 +116,8 @@ export const QUESTIONS = [
   { id: 'J2', module: 'J', type: 'single', show: (a) => a.J1 === 'now' || a.J1 === 'past', options: ['worth', 'acceptable', 'too_much', 'ns'] },
   { id: 'J3', module: 'J', type: 'single', shuffle: true, last: ['none', 'ns'], options: [...MODELS, 'none', 'ns'] },
   { id: 'J4', module: 'J', type: 'multi', shuffle: true, last: ['none'], exclusive: ['none'], options: [...MODELS, 'none'], labelsFrom: 'J3' },
-  { id: 'J5', module: 'J', type: 'single', options: ['f0', 'f5', 'f10', 'f15', 'f20', 'f30', 'ns'], fee: true },
+  { id: 'J7', module: 'J', type: 'single', options: ['yes', 'likely', 'unlikely', 'no'] },
+  { id: 'J8', module: 'J', type: 'assign', options: FEE_ARMS },
   { id: 'J6', module: 'J', type: 'single', options: ['same', 'lower', 'nothing', 'ns'] },
 
   { id: 'Z1', module: 'Z', type: 'single', options: ['city', 'town', 'village'] },
